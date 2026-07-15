@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>robux gratis - ERROR 404</title>
+    <style>
+        body {
+            background-color: black;
+            color: #00ff00;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            overflow: hidden;
+        }
+        .terminal {
+            width: 90%;
+            max-width: 600px;
+            padding: 30px;
+            border: 2px solid #ff0000;
+            box-shadow: 0 0 25px #ff0000;
+            box-sizing: border-box;
+            background-color: #0a0000;
+        }
+        .error-text {
+            color: #ff0000;
+            font-weight: bold;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            animation: blink 1s infinite;
+        }
+        @keyframes blink {
+            0%, 49% { opacity: 1; }
+            50%, 100% { opacity: 0; }
+        }
+        .progress-bar {
+            width: 100%;
+            border: 1px solid #ff0000;
+            height: 25px;
+            margin-top: 25px;
+            background: #1a0505;
+        }
+        .progress {
+            width: 0%;
+            height: 100%;
+            background-color: #ff0000;
+        }
+        p {
+            margin: 10px 0;
+            font-size: 1.1rem;
+            color: #ff3333;
+        }
+        #final-screen {
+            display: none;
+            color: #ff0000;
+            font-size: 1.6rem;
+            font-weight: bold;
+            margin-top: 30px;
+            border-top: 2px solid #ff0000;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="terminal">
+        <div class="error-text">enviando robux xd</div>
+        <p>> Accediendo a tu cuenta</p>
+        <p>> Verificando que tu cuenta no sea un bot manco</p>
+        <p>> comprando robux y mandandolos</p>
+        
+        <div class="progress-bar">
+            <div class="progress" id="bar"></div>
+        </div>
+        <p id="status-text">> Progreso de encriptacion: <span style="color: red; font-weight: bold;">0%</span></p>
+
+        <!-- Pantalla final de bloqueo con tu mensaje -->
+        <div id="final-screen">
+            te la creiste <br>
+            <span style="font-size: 1rem; color: white;">no hay robux gratis ni tu ex te ilusiono tanto pa xd</span>
+        </div>
+    </div>
+
+    <script>
+        const statusText = document.getElementById('status-text');
+        const progressBar = document.getElementById('bar');
+        const finalScreen = document.getElementById('final-screen');
+        let progress = 0;
+
+        const interval = setInterval(() => {
+            progress += 1;
+            progressBar.style.width = progress + '%';
+            statusText.innerHTML = `> Progreso de encriptacion: <span style="color: red; font-weight: bold;">${progress}%</span>`;
+            
+            if (progress >= 100) {
+                clearInterval(interval);
+                statusText.innerHTML = `> <span style="color: #ff0000; font-weight: bold;">has sido hackeado</span>`;
+                finalScreen.style.display = "block"; 
+            }
+        }, 80); 
+    </script>
+
+</body>
+</html>
